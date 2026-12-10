@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: raw
+    database: dewey-test-517319
+    schema: raw
+    tables:
+      - name: online_retail
+        description: Online Retail II (UCI), every line of every invoice, Dec 2009 to Dec 2011.
