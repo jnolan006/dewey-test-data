@@ -1,14 +1,14 @@
 -- Monthly sales of the store. Net sales = gross sales + returns (returns are negative).
 with summed as (
     select
-        date_trunc(invoice_date, month)                                   as metric_date,
+        date_trunc(order_date, month)                                     as metric_date,
         'monthly'                                                         as grain,
         sum(if(sale_type = 'sale', line_amount, 0))                       as gross_sales_amount,
         sum(if(sale_type = 'return', line_amount, 0))                     as returns_amount,
         sum(if(sale_type = 'sale', quantity, 0))                          as units_sold_count,
-        count(distinct if(sale_type = 'sale', invoice, null))             as order_count
-    from {{ ref('int_order_lines') }}
-    group by date_trunc(invoice_date, month)
+        count(distinct if(sale_type = 'sale', invoice_id, null))          as order_count
+    from {{ ref('fct_order_lines') }}
+    group by date_trunc(order_date, month)
 )
 
 select

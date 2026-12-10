@@ -4,12 +4,21 @@ config-version: 2
 profile: retail
 
 model-paths: ["models"]
+seed-paths: ["seeds"]
 target-path: "target"
 
 models:
   retail:
-    +materialized: view
+    staging:
+      +materialized: view
     intermediate:
       +materialized: table
-    core:
-      +materialized: table
+    marts:
+      core:
+        +materialized: table
+      metrics:
+        +materialized: view
+
+seeds:
+  retail:
+    +schema: reference

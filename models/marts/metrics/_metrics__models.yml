@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: mtr_sales
+    description: Monthly sales of the Online Retail II store, in pounds sterling.
+    columns:
+      - name: metric_date
+        data_tests: [unique, not_null]
+      - name: grain
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
