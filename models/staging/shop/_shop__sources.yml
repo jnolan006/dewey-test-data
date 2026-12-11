@@ -1,7 +1,7 @@
 version: 2
 sources:
   - name: shop
-    description: Export of the online shop's order system (Online Retail II, UCI), Dec 2009 to Dec 2011.
+    description: Export of the online shop's order system (Online Retail II, UCI), shifted to Dec 2024 to Nov 2026.
     database: dewey-test-517319
     schema: raw
     tables:

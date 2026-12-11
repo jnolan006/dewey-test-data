@@ -1,12 +1,26 @@
 version: 2
 models:
   - name: mtr_sales
-    description: Monthly sales of the Online Retail II store, in pounds sterling.
+    description: Monthly sales of the online shop, in pounds sterling.
     columns:
       - name: metric_date
+        description: The first day of the month.
         data_tests: [unique, not_null]
       - name: grain
+        description: The grain of the row. Always monthly.
         data_tests:
           - accepted_values:
               arguments:
                 values: ['monthly']
+      - name: gross_sales_amount
+        description: Sales before returns.
+      - name: returns_amount
+        description: Cancelled lines, as a negative amount.
+      - name: net_sales_amount
+        description: Gross sales plus returns.
+      - name: units_sold_count
+        description: Units sold, before returns.
+      - name: order_count
+        description: Invoices with at least one sale line.
+      - name: avg_order_value_amount
+        description: Gross sales per order.

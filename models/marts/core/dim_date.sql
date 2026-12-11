@@ -1,4 +1,9 @@
--- One row per day of the data, December 2009 to November 2011.
+-- One row per day, from the first to the last invoice date.
+with bounds as (
+    select min(invoice_date) as first_day, max(invoice_date) as last_day
+    from {{ ref('stg_shop__invoices') }}
+)
+
 select
     d                                                    as date_day,
     date_trunc(d, week(monday))                          as week_start_date,
@@ -8,4 +13,4 @@ select
     format_date('%A', d)                                 as day_of_week_name,
     extract(dayofweek from d) in (1, 7)                  as is_weekend,
     extract(month from d) in (11, 12)                    as is_holiday_season
-from unnest(generate_date_array('2009-12-01', '2011-11-30')) as d
+from bounds, unnest(generate_date_array(bounds.first_day, bounds.last_day)) as d

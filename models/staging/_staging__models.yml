@@ -1,7 +1,7 @@
 version: 2
 models:
   - name: stg_shop__invoices
-    description: One row per invoice, cut at the end of November 2011.
+    description: One row per invoice.
     columns:
       - name: invoice_id
         data_tests: [unique, not_null]

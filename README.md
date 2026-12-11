@@ -1,7 +1,12 @@
 # retail_dbt
 
 A dbt project on the Online Retail II data set (UCI): every invoice line of a UK online
-gift-ware retailer, December 2009 to December 2011. It serves as a test bed for metric analysis.
+gift-ware retailer. It serves as a test bed for metric analysis.
+
+The original data runs from December 2009 to December 2011. The source files move every date
+forward 15 years, so the data runs from December 2024 to November 2026 and looks current. Whole
+years keep each month's days and the holidays in place; weekdays do not line up with the original.
+December 2011 (only 1 to 9 December) is left out, so every month is whole.
 Amounts are in pounds sterling.
 
 ## Sources
@@ -29,8 +34,6 @@ marts/core     dim_date, dim_countries, dim_products, dim_customers
 marts/metrics  mtr_sales                    monthly gross sales, returns, net sales, units,
                                             orders and average order value
 ```
-
-December 2011 stops on the 9th, so staging cuts the data at the end of November 2011.
 
 ## Run
 

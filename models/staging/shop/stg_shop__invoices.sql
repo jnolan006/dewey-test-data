@@ -1,4 +1,4 @@
--- One row per invoice. December 2011 stops on the 9th, so it is cut to keep every month whole.
+-- One row per invoice.
 select
     invoice_id,
     invoiced_at,
@@ -7,4 +7,3 @@ select
     country                          as raw_country,
     starts_with(invoice_id, 'C')     as is_cancellation
 from {{ source('shop', 'invoices') }}
-where invoiced_at < '2011-12-01'
