@@ -1,22 +1,18 @@
 version: 2
 models:
   - name: dim_date
-    description: One row per day, December 2024 to November 2026.
     columns:
       - name: date_day
         data_tests: [unique, not_null]
   - name: dim_countries
-    description: One row per country.
     columns:
       - name: country_id
         data_tests: [unique, not_null]
   - name: dim_products
-    description: One row per product (stock code).
     columns:
       - name: product_id
         data_tests: [unique, not_null]
   - name: dim_customers
-    description: One row per registered customer.
     columns:
       - name: customer_id
         data_tests: [unique, not_null]
@@ -27,7 +23,6 @@ models:
                 to: ref('dim_countries')
                 field: country_id
   - name: fct_order_lines
-    description: One row per invoice line.
     columns:
       - name: order_line_id
         data_tests: [unique, not_null]
@@ -62,7 +57,6 @@ models:
               arguments:
                 values: ['sale', 'return']
   - name: fct_orders
-    description: One row per invoice.
     columns:
       - name: invoice_id
         data_tests: [unique, not_null]

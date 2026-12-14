@@ -1,4 +1,3 @@
--- One row per trip that has charges, with each kind of charge as a column.
 select
     trip_id,
     sum(if(charge_type = 'fare', amount, 0))     as fare_amount,

@@ -1,4 +1,3 @@
--- Monthly sales of the store. Net sales = gross sales + returns (returns are negative).
 with summed as (
     select
         date_trunc(order_date, month)                                     as metric_date,

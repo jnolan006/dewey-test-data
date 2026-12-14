@@ -1,4 +1,3 @@
--- One row per day, from the first to the last invoice date.
 with bounds as (
     select min(invoice_date) as first_day, max(invoice_date) as last_day
     from {{ ref('stg_shop__invoices') }}

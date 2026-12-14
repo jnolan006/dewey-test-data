@@ -1,4 +1,3 @@
--- Monthly trips and revenue. Revenue = fares + tips + tolls + extras.
 with summed as (
     select
         date_trunc(trip_date, month)         as metric_date,

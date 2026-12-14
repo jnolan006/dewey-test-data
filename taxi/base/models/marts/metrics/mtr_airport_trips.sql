@@ -1,4 +1,3 @@
--- Monthly trips picked up in the Airport zone (O'Hare and Midway).
 select
     date_trunc(t.trip_date, month)       as metric_date,
     'monthly'                            as grain,

@@ -1,4 +1,3 @@
--- One row per trip.
 select
     trip_id,
     taxi_id,

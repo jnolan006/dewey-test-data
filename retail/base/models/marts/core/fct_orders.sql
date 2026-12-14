@@ -1,4 +1,3 @@
--- One row per invoice: an order or a return.
 with orders as (
     select
         invoice_id,

@@ -1,7 +1,6 @@
 version: 2
 models:
   - name: stg_dispatch__trips
-    description: One row per trip.
     columns:
       - name: trip_id
         data_tests: [unique, not_null]
@@ -12,7 +11,6 @@ models:
                 to: ref('stg_reference__community_areas')
                 field: community_area_id
   - name: stg_dispatch__trip_charges
-    description: One row per charge of a trip.
     columns:
       - name: charge_type
         data_tests:
@@ -26,17 +24,14 @@ models:
                 to: ref('stg_dispatch__trips')
                 field: trip_id
   - name: stg_dispatch__companies
-    description: One row per taxi company.
     columns:
       - name: company_id
         data_tests: [unique, not_null]
   - name: stg_dispatch__taxis
-    description: One row per taxi.
     columns:
       - name: taxi_id
         data_tests: [unique, not_null]
   - name: stg_reference__community_areas
-    description: One row per community area.
     columns:
       - name: community_area_id
         data_tests: [unique, not_null]

@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: market
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: daily_prices
+      - name: corporate_actions
+      - name: companies
+        columns:
+          - name: ticker
+            data_tests: [unique, not_null]

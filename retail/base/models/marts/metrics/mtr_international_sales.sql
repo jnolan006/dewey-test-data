@@ -1,4 +1,3 @@
--- Monthly net sales to the International market (every country but the United Kingdom).
 select
     date_trunc(order_date, month)                as metric_date,
     'monthly'                                    as grain,

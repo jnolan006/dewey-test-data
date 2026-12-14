@@ -1,4 +1,3 @@
--- One row per day, from the first to the last trip date.
 with bounds as (
     select min(trip_date) as first_day, max(trip_date) as last_day
     from {{ ref('stg_dispatch__trips') }}

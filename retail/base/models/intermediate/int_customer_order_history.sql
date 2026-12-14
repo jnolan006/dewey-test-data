@@ -1,4 +1,3 @@
--- One row per registered customer: the dates and size of their buying.
 select
     customer_id,
     min(if(sale_type = 'sale', invoice_date, null))                    as first_order_date,

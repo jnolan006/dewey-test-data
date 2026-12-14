@@ -1,7 +1,6 @@
 version: 2
 models:
   - name: stg_shop__invoices
-    description: One row per invoice.
     columns:
       - name: invoice_id
         data_tests: [unique, not_null]
@@ -12,22 +11,18 @@ models:
                 to: ref('stg_reference__countries')
                 field: raw_country
   - name: stg_shop__invoice_lines
-    description: One row per invoice line.
     columns:
       - name: order_line_id
         data_tests: [unique, not_null]
   - name: stg_shop__products
-    description: One row per product in the catalog.
     columns:
       - name: product_id
         data_tests: [unique, not_null]
   - name: stg_shop__customers
-    description: One row per registered customer.
     columns:
       - name: customer_id
         data_tests: [unique, not_null]
   - name: stg_reference__countries
-    description: One row per country name used by the shop system.
     columns:
       - name: raw_country
         data_tests: [unique, not_null]

@@ -1,4 +1,3 @@
--- One row per trip, with its charges and a payment method.
 select
     t.trip_id,
     t.trip_date,

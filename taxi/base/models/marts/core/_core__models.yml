@@ -1,27 +1,22 @@
 version: 2
 models:
   - name: dim_date
-    description: One row per day, December 2024 to November 2026.
     columns:
       - name: date_day
         data_tests: [unique, not_null]
   - name: dim_companies
-    description: One row per taxi company.
     columns:
       - name: company_id
         data_tests: [unique, not_null]
   - name: dim_community_areas
-    description: One row per community area.
     columns:
       - name: community_area_id
         data_tests: [unique, not_null]
   - name: dim_taxis
-    description: One row per taxi.
     columns:
       - name: taxi_id
         data_tests: [unique, not_null]
   - name: fct_trips
-    description: One row per trip.
     columns:
       - name: trip_id
         data_tests: [unique, not_null]

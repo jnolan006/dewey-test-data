@@ -3,7 +3,7 @@ retail:
   outputs:
     dev:
       type: bigquery
-      method: oauth          # uses your machine's Google login (gcloud application-default)
+      method: oauth
       project: dewey-test-517319
       dataset: analytics_retail_base
       location: US

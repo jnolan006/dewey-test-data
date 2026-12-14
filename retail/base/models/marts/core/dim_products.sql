@@ -1,4 +1,3 @@
--- One row per product, with a category from its code.
 with first_sales as (
     select product_id, min(invoice_date) as first_sold_date
     from {{ ref('int_order_lines_joined') }}

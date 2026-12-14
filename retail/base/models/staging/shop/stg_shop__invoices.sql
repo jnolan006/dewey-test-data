@@ -1,4 +1,3 @@
--- One row per invoice.
 select
     invoice_id,
     invoiced_at,

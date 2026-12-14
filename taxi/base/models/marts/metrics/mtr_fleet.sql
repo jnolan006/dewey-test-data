@@ -1,4 +1,3 @@
--- Monthly active taxis: taxis with at least one reported trip.
 select
     date_trunc(trip_date, month)         as metric_date,
     'monthly'                            as grain,

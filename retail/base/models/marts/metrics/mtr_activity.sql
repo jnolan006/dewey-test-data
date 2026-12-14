@@ -1,4 +1,3 @@
--- Monthly activity: registered customers and products with at least one sale.
 select
     date_trunc(order_date, month)                                         as metric_date,
     'monthly'                                                             as grain,

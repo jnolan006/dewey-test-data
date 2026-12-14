@@ -1,4 +1,3 @@
--- One row per invoice line: the grain of every sale and return.
 select
     order_line_id,
     invoice_id,

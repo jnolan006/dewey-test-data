@@ -1,4 +1,3 @@
--- One row per country name used by the shop system.
 select
     raw_country,
     country_id,

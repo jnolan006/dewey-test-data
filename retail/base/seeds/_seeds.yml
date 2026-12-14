@@ -1,7 +1,6 @@
 version: 2
 seeds:
   - name: country_reference
-    description: Maps the country names of the shop system to a code, a clean name, a region and a market.
     config:
       column_types:
         raw_country: string

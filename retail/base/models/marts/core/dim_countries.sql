@@ -1,4 +1,3 @@
--- One row per country.
 select
     country_id,
     country_name,

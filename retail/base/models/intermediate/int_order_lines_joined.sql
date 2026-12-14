@@ -1,4 +1,3 @@
--- One row per invoice line, with its invoice: date, customer, country, market and sale or return.
 select
     l.order_line_id,
     l.invoice_id,

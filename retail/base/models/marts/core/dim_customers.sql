@@ -1,4 +1,3 @@
--- One row per registered customer. The data has no names, so the label is the number.
 select
     c.customer_id,
     concat('Customer ', cast(c.customer_id as string))                 as customer_name,

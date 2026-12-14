@@ -1,4 +1,3 @@
--- One row per charge of a trip.
 select
     trip_id,
     charge_type,
