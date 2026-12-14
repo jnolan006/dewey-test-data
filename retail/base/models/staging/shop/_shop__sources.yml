@@ -1,0 +1,24 @@
+version: 2
+sources:
+  - name: shop
+    description: Export of the online shop's order system (Online Retail II, UCI), shifted to Dec 2024 to Nov 2026.
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: invoices
+        description: One row per invoice. An invoice id that starts with C is a cancellation.
+        columns:
+          - name: invoice_id
+            data_tests: [unique, not_null]
+      - name: invoice_lines
+        description: One row per line of an invoice.
+      - name: products
+        description: The product catalog, with the latest description of each stock code.
+        columns:
+          - name: stock_code
+            data_tests: [unique, not_null]
+      - name: customers
+        description: Registered customers, with their home country and first purchase time.
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]

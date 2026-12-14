@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: mtr_sales
+    description: Monthly sales of the online shop, in pounds sterling.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: gross_sales_amount
+        description: Sales before returns.
+      - name: returns_amount
+        description: Cancelled lines, as a negative amount.
+      - name: net_sales_amount
+        description: Gross sales plus returns.
+      - name: units_sold_count
+        description: Units sold, before returns.
+      - name: order_count
+        description: Invoices with at least one sale line.
+      - name: avg_order_value_amount
+        description: Gross sales per order.
+  - name: mtr_activity
+    description: "Monthly activity: registered customers and products with at least one sale."
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: active_customer_count
+        description: Registered customers with at least one sale line.
+      - name: products_sold_count
+        description: Products with at least one sale line.
+  - name: mtr_international_sales
+    description: Monthly net sales to customers outside the United Kingdom, by the market of the country at the time of the order.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: international_net_sales_amount
+        description: Net sales (sales plus returns) to the International market.

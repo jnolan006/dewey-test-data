@@ -1,5 +1,7 @@
-target/
-dbt_packages/
-logs/
+**/target/
+**/dbt_packages/
+**/logs/
+**/.dewey/
+**/.user.yml
 .venv/
-.user.yml
+**/__pycache__/

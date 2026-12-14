@@ -1,0 +1,56 @@
+version: 2
+models:
+  - name: mtr_trips
+    description: Monthly trips and revenue of all reported taxi trips.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: trip_count
+        description: Trips that started in the month.
+      - name: fare_amount
+        description: Metered fares.
+      - name: tip_amount
+        description: Tips. Cash tips are mostly not reported.
+      - name: other_charges_amount
+        description: Tolls and extras (airport fees, extra passengers and the like).
+      - name: trip_revenue_amount
+        description: Fares plus tips plus tolls and extras.
+      - name: trip_hours
+        description: Hours of trips, from trip start to trip end.
+      - name: avg_fare_amount
+        description: Average metered fare per trip.
+  - name: mtr_fleet
+    description: Monthly count of active taxis.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: active_taxi_count
+        description: Taxis with at least one trip in the month.
+  - name: mtr_airport_trips
+    description: Monthly trips picked up in the Airport zone.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: airport_trip_count
+        description: Trips whose pickup community area is in the Airport zone.

@@ -1,0 +1,13 @@
+version: 2
+seeds:
+  - name: community_areas
+    description: The 77 community areas of Chicago, with the side of the city and a zone (Airport, Downtown, Neighborhood).
+    config:
+      column_types:
+        community_area_id: int64
+        community_area_name: string
+        side: string
+        zone: string
+    columns:
+      - name: community_area_id
+        data_tests: [unique, not_null]

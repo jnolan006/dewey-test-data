@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: bts
+    description: BTS on-time performance (a sample of flights between the 30 busiest airports), shifted to Dec 2024 to Nov 2026.
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: flights
+        description: One row per scheduled flight.
+        columns:
+          - name: flight_id
+            data_tests: [unique, not_null]
+      - name: delay_causes
+        description: One row per cause of delay of a late flight. Causes of zero minutes are left out.
+      - name: airports
+        description: One row per airport.
+        columns:
+          - name: airport_code
+            data_tests: [unique, not_null]

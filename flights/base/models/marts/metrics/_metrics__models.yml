@@ -1,0 +1,54 @@
+version: 2
+models:
+  - name: mtr_flights
+    description: Monthly scheduled flights and their outcomes.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: scheduled_flight_count
+        description: Flights scheduled to depart in the month.
+      - name: cancelled_flight_count
+        description: Scheduled flights that were cancelled.
+      - name: diverted_flight_count
+        description: Flights that landed at another airport.
+      - name: late_arrival_count
+        description: Completed flights that arrived 15 minutes or more late.
+      - name: on_time_arrival_count
+        description: Completed flights that arrived less than 15 minutes late.
+      - name: completed_flight_count
+        description: Flights that were neither cancelled nor diverted.
+      - name: on_time_arrival_pct
+        description: On-time arrivals as a percent of completed flights.
+      - name: cancellation_pct
+        description: Cancelled flights as a percent of scheduled flights.
+  - name: mtr_delays
+    description: Monthly minutes of delay of late flights, by the cause that BTS reports.
+    columns:
+      - name: metric_date
+        description: The first day of the month.
+        data_tests: [unique, not_null]
+      - name: grain
+        description: The grain of the row. Always monthly.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['monthly']
+      - name: carrier_delay_minutes
+        description: Delay caused by the airline (crew, maintenance, cleaning, fueling).
+      - name: weather_delay_minutes
+        description: Delay caused by significant weather.
+      - name: nas_delay_minutes
+        description: Delay caused by the national air system (traffic control, airport operations, heavy traffic).
+      - name: security_delay_minutes
+        description: Delay caused by security (evacuations, screening lines).
+      - name: late_aircraft_delay_minutes
+        description: Delay caused by the late arrival of the same aircraft on its previous flight.
+      - name: total_delay_minutes
+        description: All minutes of delay of late flights.

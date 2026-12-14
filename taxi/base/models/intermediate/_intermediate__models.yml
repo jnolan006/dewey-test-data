@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: int_trip_charges_pivoted
+    description: One row per trip that has charges.
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+  - name: int_trips_joined
+    description: One row per trip, with its charges.
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]

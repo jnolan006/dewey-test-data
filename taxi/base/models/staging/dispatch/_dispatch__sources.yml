@@ -1,0 +1,24 @@
+version: 2
+sources:
+  - name: dispatch
+    description: Trips that taxi companies report to the City of Chicago (10% sample), shifted to Dec 2024 to Nov 2026.
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: trips
+        description: One row per trip. Times are rounded to 15 minutes.
+        columns:
+          - name: trip_id
+            data_tests: [unique, not_null]
+      - name: trip_charges
+        description: One row per charge of a trip (fare, tip, toll, extra). Charges of zero are left out.
+      - name: companies
+        description: One row per taxi company.
+        columns:
+          - name: company_id
+            data_tests: [unique, not_null]
+      - name: taxis
+        description: One row per taxi, with the time of its first reported trip.
+        columns:
+          - name: taxi_id
+            data_tests: [unique, not_null]

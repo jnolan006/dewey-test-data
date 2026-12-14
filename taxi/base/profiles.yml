@@ -1,0 +1,11 @@
+taxi:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth          # uses your machine's Google login (gcloud application-default)
+      project: dewey-test-517319
+      dataset: analytics_taxi_base
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300
