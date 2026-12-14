@@ -2,7 +2,7 @@
 
 A dbt project on the U.S. Bureau of Transportation Statistics (BTS) airline on-time performance
 data: every domestic flight of the large U.S. airlines, with its delays and cancellations. This
-project keeps a sample of the flights between the 30 busiest airports.
+project keeps 1 in 20 of the flights between the 30 busiest airports.
 
 The original data runs from December 2023 to November 2025. The source files move every date
 forward one year, so the data runs from December 2024 to November 2026.

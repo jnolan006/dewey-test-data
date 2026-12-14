@@ -1,6 +1,6 @@
 # taxi / base
 
-A dbt project on a 1-in-16 sample of the City of Chicago taxi trips (Chicago Data Portal), the trips
+A dbt project on a 1-in-64 sample of the City of Chicago taxi trips (Chicago Data Portal), the trips
 that taxi companies report to the city. Amounts are in US dollars.
 
 The original sample runs from December 2023 to November 2025. The source files move every date
