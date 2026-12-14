@@ -1,0 +1,15 @@
+version: 2
+seeds:
+  - name: country_reference
+    config:
+      column_types:
+        raw_country: string
+        country_id: string
+        country_name: string
+        region: string
+        market: string
+    columns:
+      - name: raw_country
+        data_tests: [unique, not_null]
+      - name: country_id
+        data_tests: [unique, not_null]

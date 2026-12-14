@@ -1,0 +1,78 @@
+community_area_id,community_area_name,side,zone
+1,Rogers Park,Far North Side,Neighborhood
+2,West Ridge,Far North Side,Neighborhood
+3,Uptown,Far North Side,Neighborhood
+4,Lincoln Square,Far North Side,Neighborhood
+5,North Center,North Side,Neighborhood
+6,Lake View,North Side,Neighborhood
+7,Lincoln Park,North Side,Neighborhood
+8,Near North Side,Central,Downtown
+9,Edison Park,Far North Side,Neighborhood
+10,Norwood Park,Far North Side,Neighborhood
+11,Jefferson Park,Far North Side,Neighborhood
+12,Forest Glen,Far North Side,Neighborhood
+13,North Park,Far North Side,Neighborhood
+14,Albany Park,Far North Side,Neighborhood
+15,Portage Park,Northwest Side,Neighborhood
+16,Irving Park,Northwest Side,Neighborhood
+17,Dunning,Northwest Side,Neighborhood
+18,Montclare,Northwest Side,Neighborhood
+19,Belmont Cragin,Northwest Side,Neighborhood
+20,Hermosa,Northwest Side,Neighborhood
+21,Avondale,North Side,Neighborhood
+22,Logan Square,North Side,Neighborhood
+23,Humboldt Park,West Side,Neighborhood
+24,West Town,West Side,Neighborhood
+25,Austin,West Side,Neighborhood
+26,West Garfield Park,West Side,Neighborhood
+27,East Garfield Park,West Side,Neighborhood
+28,Near West Side,West Side,Neighborhood
+29,North Lawndale,West Side,Neighborhood
+30,South Lawndale,West Side,Neighborhood
+31,Lower West Side,West Side,Neighborhood
+32,Loop,Central,Downtown
+33,Near South Side,Central,Downtown
+34,Armour Square,South Side,Neighborhood
+35,Douglas,South Side,Neighborhood
+36,Oakland,South Side,Neighborhood
+37,Fuller Park,South Side,Neighborhood
+38,Grand Boulevard,South Side,Neighborhood
+39,Kenwood,South Side,Neighborhood
+40,Washington Park,South Side,Neighborhood
+41,Hyde Park,South Side,Neighborhood
+42,Woodlawn,South Side,Neighborhood
+43,South Shore,South Side,Neighborhood
+44,Chatham,Far Southeast Side,Neighborhood
+45,Avalon Park,Far Southeast Side,Neighborhood
+46,South Chicago,Far Southeast Side,Neighborhood
+47,Burnside,Far Southeast Side,Neighborhood
+48,Calumet Heights,Far Southeast Side,Neighborhood
+49,Roseland,Far Southeast Side,Neighborhood
+50,Pullman,Far Southeast Side,Neighborhood
+51,South Deering,Far Southeast Side,Neighborhood
+52,East Side,Far Southeast Side,Neighborhood
+53,West Pullman,Far Southeast Side,Neighborhood
+54,Riverdale,Far Southeast Side,Neighborhood
+55,Hegewisch,Far Southeast Side,Neighborhood
+56,Garfield Ridge,Southwest Side,Airport
+57,Archer Heights,Southwest Side,Neighborhood
+58,Brighton Park,Southwest Side,Neighborhood
+59,McKinley Park,Southwest Side,Neighborhood
+60,Bridgeport,South Side,Neighborhood
+61,New City,Southwest Side,Neighborhood
+62,West Elsdon,Southwest Side,Neighborhood
+63,Gage Park,Southwest Side,Neighborhood
+64,Clearing,Southwest Side,Neighborhood
+65,West Lawn,Southwest Side,Neighborhood
+66,Chicago Lawn,Southwest Side,Neighborhood
+67,West Englewood,Southwest Side,Neighborhood
+68,Englewood,Southwest Side,Neighborhood
+69,Greater Grand Crossing,South Side,Neighborhood
+70,Ashburn,Far Southwest Side,Neighborhood
+71,Auburn Gresham,Far Southwest Side,Neighborhood
+72,Beverly,Far Southwest Side,Neighborhood
+73,Washington Heights,Far Southwest Side,Neighborhood
+74,Mount Greenwood,Far Southwest Side,Neighborhood
+75,Morgan Park,Far Southwest Side,Neighborhood
+76,O'Hare,Far North Side,Airport
+77,Edgewater,Far North Side,Neighborhood

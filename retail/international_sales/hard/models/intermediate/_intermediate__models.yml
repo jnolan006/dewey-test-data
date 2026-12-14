@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: int_order_lines_joined
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+  - name: int_customer_order_history
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]

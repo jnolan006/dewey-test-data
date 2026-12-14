@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: stg_dispatch__trips
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: pickup_community_area_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_reference__community_areas')
+                field: community_area_id
+  - name: stg_dispatch__trip_charges
+    columns:
+      - name: charge_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['fare', 'tip', 'toll', 'extra']
+      - name: trip_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_dispatch__trips')
+                field: trip_id
+  - name: stg_dispatch__companies
+    columns:
+      - name: company_id
+        data_tests: [unique, not_null]
+  - name: stg_dispatch__taxis
+    columns:
+      - name: taxi_id
+        data_tests: [unique, not_null]
+  - name: stg_reference__community_areas
+    columns:
+      - name: community_area_id
+        data_tests: [unique, not_null]

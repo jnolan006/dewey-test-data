@@ -1,0 +1,27 @@
+name: retail
+version: "1.0.0"
+config-version: 2
+profile: retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+target-path: "target"
+
+vars:
+  raw_schema: raw_retail_international_sales_easy
+
+models:
+  retail:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      core:
+        +materialized: table
+      metrics:
+        +materialized: view
+
+seeds:
+  retail:
+    +schema: reference

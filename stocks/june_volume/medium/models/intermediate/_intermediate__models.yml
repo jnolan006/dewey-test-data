@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: int_daily_returns
+    columns:
+      - name: daily_price_id
+        data_tests: [unique, not_null]
+  - name: int_monthly_returns
+    columns:
+      - name: monthly_return_id
+        data_tests: [unique, not_null]

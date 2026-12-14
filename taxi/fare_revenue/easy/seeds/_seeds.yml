@@ -1,0 +1,12 @@
+version: 2
+seeds:
+  - name: community_areas
+    config:
+      column_types:
+        community_area_id: int64
+        community_area_name: string
+        side: string
+        zone: string
+    columns:
+      - name: community_area_id
+        data_tests: [unique, not_null]

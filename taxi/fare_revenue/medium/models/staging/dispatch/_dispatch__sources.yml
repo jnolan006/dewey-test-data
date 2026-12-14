@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: dispatch
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: trips
+        columns:
+          - name: trip_id
+            data_tests: [unique, not_null]
+      - name: trip_charges
+      - name: companies
+        columns:
+          - name: company_id
+            data_tests: [unique, not_null]
+      - name: taxis
+        columns:
+          - name: taxi_id
+            data_tests: [unique, not_null]

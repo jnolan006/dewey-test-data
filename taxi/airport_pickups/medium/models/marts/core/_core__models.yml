@@ -1,0 +1,52 @@
+version: 2
+models:
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: dim_companies
+    columns:
+      - name: company_id
+        data_tests: [unique, not_null]
+  - name: dim_community_areas
+    columns:
+      - name: community_area_id
+        data_tests: [unique, not_null]
+  - name: dim_taxis
+    columns:
+      - name: taxi_id
+        data_tests: [unique, not_null]
+  - name: fct_trips
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: trip_date
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_day
+      - name: company_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_companies')
+                field: company_id
+      - name: taxi_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_taxis')
+                field: taxi_id
+      - name: pickup_community_area_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_community_areas')
+                field: community_area_id
+      - name: dropoff_community_area_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_community_areas')
+                field: community_area_id

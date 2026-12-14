@@ -1,0 +1,19 @@
+version: 2
+sources:
+  - name: shop
+    database: dewey-test-517319
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: invoices
+        columns:
+          - name: invoice_id
+            data_tests: [unique, not_null]
+      - name: invoice_lines
+      - name: products
+        columns:
+          - name: stock_code
+            data_tests: [unique, not_null]
+      - name: customers
+        columns:
+          - name: customer_id
+            data_tests: [unique, not_null]

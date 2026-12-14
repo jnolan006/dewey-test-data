@@ -1,0 +1,11 @@
+taxi:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: dewey-test-517319
+      dataset: analytics_taxi_airport_pickups_easy
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300

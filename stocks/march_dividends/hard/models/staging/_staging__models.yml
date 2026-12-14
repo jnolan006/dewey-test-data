@@ -1,0 +1,23 @@
+version: 2
+models:
+  - name: stg_market__daily_prices
+    columns:
+      - name: daily_price_id
+        data_tests: [unique, not_null]
+      - name: ticker
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_market__companies')
+                field: ticker
+  - name: stg_market__corporate_actions
+    columns:
+      - name: action_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['dividend', 'split']
+  - name: stg_market__companies
+    columns:
+      - name: ticker
+        data_tests: [unique, not_null]

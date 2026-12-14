@@ -1,0 +1,27 @@
+name: taxi
+version: "1.0.0"
+config-version: 2
+profile: taxi
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+target-path: "target"
+
+vars:
+  raw_schema: raw_taxi_airport_pickups_easy
+
+models:
+  taxi:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      core:
+        +materialized: table
+      metrics:
+        +materialized: view
+
+seeds:
+  taxi:
+    +schema: reference

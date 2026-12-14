@@ -1,0 +1,10 @@
+version: 2
+models:
+  - name: int_trip_charges_pivoted
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+  - name: int_trips_joined
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]

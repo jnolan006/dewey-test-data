@@ -1,0 +1,44 @@
+raw_country,country_id,country_name,region,market
+Australia,AU,Australia,Asia Pacific,International
+Austria,AT,Austria,Europe,International
+Bahrain,BH,Bahrain,Middle East,International
+Belgium,BE,Belgium,Europe,International
+Bermuda,BM,Bermuda,Americas,International
+Brazil,BR,Brazil,Americas,International
+Canada,CA,Canada,Americas,International
+Channel Islands,XC,Channel Islands,UK and Ireland,International
+Cyprus,CY,Cyprus,Europe,International
+Czech Republic,CZ,Czech Republic,Europe,International
+Denmark,DK,Denmark,Europe,International
+EIRE,IE,Ireland,UK and Ireland,International
+European Community,EU,European Community,Europe,International
+Finland,FI,Finland,Europe,International
+France,FR,France,Europe,International
+Germany,DE,Germany,Europe,International
+Greece,GR,Greece,Europe,International
+Hong Kong,HK,Hong Kong,Asia Pacific,International
+Iceland,IS,Iceland,Europe,International
+Israel,IL,Israel,Middle East,International
+Italy,IT,Italy,Europe,International
+Japan,JP,Japan,Asia Pacific,International
+Korea,KR,South Korea,Asia Pacific,International
+Lebanon,LB,Lebanon,Middle East,International
+Lithuania,LT,Lithuania,Europe,International
+Malta,MT,Malta,Europe,International
+Netherlands,NL,Netherlands,Europe,International
+Nigeria,NG,Nigeria,Africa,International
+Norway,NO,Norway,Europe,International
+Poland,PL,Poland,Europe,International
+Portugal,PT,Portugal,Europe,International
+RSA,ZA,South Africa,Africa,International
+Saudi Arabia,SA,Saudi Arabia,Middle East,International
+Singapore,SG,Singapore,Asia Pacific,International
+Spain,ES,Spain,Europe,International
+Sweden,SE,Sweden,Europe,International
+Switzerland,CH,Switzerland,Europe,International
+Thailand,TH,Thailand,Asia Pacific,International
+USA,US,United States,Americas,International
+United Arab Emirates,AE,United Arab Emirates,Middle East,International
+United Kingdom,GB,United Kingdom,UK and Ireland,Domestic
+Unspecified,XX,Unspecified,Unknown,International
+West Indies,XW,West Indies,Americas,International

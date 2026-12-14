@@ -1,0 +1,22 @@
+name: stocks
+version: "1.0.0"
+config-version: 2
+profile: stocks
+
+model-paths: ["models"]
+target-path: "target"
+
+vars:
+  raw_schema: raw_stocks_march_dividends_easy
+
+models:
+  stocks:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      core:
+        +materialized: table
+      metrics:
+        +materialized: view

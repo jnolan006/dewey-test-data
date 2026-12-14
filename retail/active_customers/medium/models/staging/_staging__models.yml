@@ -1,0 +1,28 @@
+version: 2
+models:
+  - name: stg_shop__invoices
+    columns:
+      - name: invoice_id
+        data_tests: [unique, not_null]
+      - name: raw_country
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_reference__countries')
+                field: raw_country
+  - name: stg_shop__invoice_lines
+    columns:
+      - name: order_line_id
+        data_tests: [unique, not_null]
+  - name: stg_shop__products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: stg_shop__customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: stg_reference__countries
+    columns:
+      - name: raw_country
+        data_tests: [unique, not_null]
