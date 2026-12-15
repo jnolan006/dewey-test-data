@@ -1,38 +1,57 @@
 version: 2
 models:
-  - name: mtr_trips
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: trip_count
-      - name: fare_amount
-      - name: tip_amount
-      - name: other_charges_amount
-      - name: trip_revenue_amount
-      - name: trip_hours
-      - name: avg_fare_amount
-  - name: mtr_fleet
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: active_taxi_count
-  - name: mtr_airport_trips
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: airport_trip_count
+- name: mtr_trips
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: trip_count
+  - name: fare_amount
+  - name: tip_amount
+  - name: other_charges_amount
+  - name: trip_revenue_amount
+  - name: trip_hours
+  - name: avg_fare_amount
+- name: mtr_fleet
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: active_taxi_count
+- name: mtr_airport_trips
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: airport_trip_count
+- name: mtr_payments
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+  - name: card_trip_count
+  - name: cash_trip_count
+  - name: card_tip_rate_pct

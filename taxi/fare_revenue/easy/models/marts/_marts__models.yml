@@ -1,0 +1,20 @@
+version: 2
+models:
+- name: ops_daily_trips
+  columns:
+  - name: trip_date
+    data_tests:
+    - unique
+- name: ops_hourly_profile
+- name: ops_fleet_utilization
+- name: ops_company_monthly
+- name: airport_trips
+  columns:
+  - name: trip_id
+    data_tests:
+    - unique
+- name: airport_daily
+- name: fin_daily_revenue
+- name: fin_tips_by_payment
+- name: legacy_trips_summary
+- name: legacy_airport_counts

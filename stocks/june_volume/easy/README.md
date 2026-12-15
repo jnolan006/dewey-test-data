@@ -6,7 +6,7 @@ the current index, so companies that left the S&P 500 during the period are not 
 
 ## Data
 
-All the data for this exercise is one DuckDB file: [stocks_june_volume_easy.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_june_volume_easy.duckdb).
+All the data for this exercise is one DuckDB file: [stocks_june_volume_easy.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/stocks_june_volume_easy.duckdb).
 
 - `raw`: the source tables
 - `analytics`: the tables and views built by the dbt project in this folder
@@ -19,7 +19,7 @@ because every model is already built in the file.
 Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
 
 ```bash
-curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_june_volume_easy.duckdb
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/stocks_june_volume_easy.duckdb
 duckdb stocks_june_volume_easy.duckdb                 # SQL in the terminal
 duckdb -ui stocks_june_volume_easy.duckdb             # or a notebook in the browser
 ```

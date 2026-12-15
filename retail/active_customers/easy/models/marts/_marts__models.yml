@@ -1,0 +1,22 @@
+version: 2
+models:
+- name: fin_daily_revenue
+  columns:
+  - name: invoice_date
+    data_tests:
+    - unique
+- name: fin_monthly_revenue_by_category
+- name: fin_fee_lines
+- name: cust_cohorts
+- name: cust_rfm
+  columns:
+  - name: customer_id
+    data_tests:
+    - unique
+- name: cust_segments
+- name: prod_monthly_performance
+- name: prod_return_rates
+- name: geo_country_monthly
+- name: geo_region_monthly
+- name: legacy_sales_summary
+- name: legacy_customer_counts

@@ -1,38 +1,78 @@
 version: 2
 models:
-  - name: mtr_sales
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: gross_sales_amount
-      - name: returns_amount
-      - name: net_sales_amount
-      - name: units_sold_count
-      - name: order_count
-      - name: avg_order_value_amount
-  - name: mtr_activity
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: active_customer_count
-      - name: products_sold_count
-  - name: mtr_international_sales
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: international_net_sales_amount
+- name: mtr_sales
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: gross_sales_amount
+  - name: returns_amount
+  - name: net_sales_amount
+  - name: units_sold_count
+  - name: order_count
+  - name: avg_order_value_amount
+- name: mtr_activity
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: active_customer_count
+  - name: products_sold_count
+- name: mtr_international_sales
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: international_net_sales_amount
+- name: mtr_customers
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+  - name: new_customer_count
+  - name: retained_customer_count
+  - name: reactivated_customer_count
+- name: mtr_finance
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+  - name: merchandise_net_sales_amount
+  - name: postage_amount
+  - name: fees_amount
+  - name: adjustments_amount
+- name: mtr_returns
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+  - name: returned_units_count
+  - name: units_sold_count
+  - name: unit_return_rate_pct

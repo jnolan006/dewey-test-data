@@ -8,7 +8,8 @@ select
     market,
     sale_type,
     customer_type,
+    line_category,
     quantity,
     unit_price,
     line_amount
-from {{ ref('int_order_lines_joined') }}
+from {{ ref('int_order_lines_enriched') }}

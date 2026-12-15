@@ -8,10 +8,8 @@ seeds:
         country_name: string
         region: string
         market: string
-        valid_from: date
-        valid_to: date
     columns:
       - name: raw_country
-        data_tests: [not_null]
+        data_tests: [unique, not_null]
       - name: country_id
-        data_tests: [not_null]
+        data_tests: [unique, not_null]

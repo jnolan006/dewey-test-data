@@ -1,0 +1,9 @@
+payment_type,payment_method,is_electronic
+Credit Card,Card,true
+Mobile,Card,true
+Prcard,Card,true
+Cash,Cash,false
+No Charge,Other,false
+Dispute,Other,false
+Unknown,Other,false
+Prepaid,Other,true

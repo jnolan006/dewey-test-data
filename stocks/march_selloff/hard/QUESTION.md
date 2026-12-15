@@ -1,6 +1,6 @@
 # Chief Investment Officer
 
-> The average S&P 500 stock returned +2.9% in March 2026, after +3.2% in February. What happened, and was it broad or concentrated in a few sectors?
+> The average S&P 500 stock returned -7.6% in March 2026, after +3.0% in February. What happened, and was it broad or concentrated in a few sectors?
 
 - Metric: `mtr_returns.equal_weight_return_pct`
 - Compare: March 2026 vs February 2026

@@ -1,12 +1,35 @@
 version: 2
 seeds:
-  - name: community_areas
-    config:
-      column_types:
-        community_area_id: int64
-        community_area_name: string
-        side: string
-        zone: string
-    columns:
-      - name: community_area_id
-        data_tests: [unique, not_null]
+- name: community_areas
+  config:
+    column_types:
+      community_area_id: int64
+      community_area_name: string
+      side: string
+      zone: string
+  columns:
+  - name: community_area_id
+    data_tests:
+    - unique
+    - not_null
+- name: payment_types
+  config:
+    column_types:
+      payment_type: string
+      payment_method: string
+      is_electronic: bool
+  columns:
+  - name: payment_type
+    data_tests:
+    - unique
+    - not_null
+- name: company_aliases
+  config:
+    column_types:
+      company_name: string
+      company_group: string
+  columns:
+  - name: company_name
+    data_tests:
+    - unique
+    - not_null

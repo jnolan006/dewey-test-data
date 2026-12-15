@@ -2,9 +2,9 @@ with month_end as (
     select
         ticker,
         date_trunc(trade_date, month)                                             as month_start_date,
-        array_agg(adjusted_close_price order by trade_date limit 1)[offset(0)] as month_end_price
+        adjusted_close_price as month_end_price
     from {{ ref('stg_market__daily_prices') }}
-    group by ticker, date_trunc(trade_date, month)
+    qualify row_number() over (partition by ticker, date_trunc(trade_date, month) order by trade_date desc) = 2
 )
 
 select

@@ -1,46 +1,73 @@
 version: 2
 models:
-  - name: dim_date
-    columns:
-      - name: date_day
-        data_tests: [unique, not_null]
-  - name: dim_companies
-    columns:
-      - name: ticker
-        data_tests: [unique, not_null]
-  - name: fct_daily_prices
-    columns:
-      - name: daily_price_id
-        data_tests: [unique, not_null]
-      - name: ticker
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('dim_companies')
-                field: ticker
-      - name: trade_date
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('dim_date')
-                field: date_day
-  - name: fct_monthly_returns
-    columns:
-      - name: monthly_return_id
-        data_tests: [unique, not_null]
-      - name: ticker
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('dim_companies')
-                field: ticker
-  - name: fct_dividends
-    columns:
-      - name: dividend_id
-        data_tests: [unique, not_null]
-      - name: ticker
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('dim_companies')
-                field: ticker
+- name: dim_date
+  columns:
+  - name: date_day
+    data_tests:
+    - unique
+    - not_null
+- name: dim_companies
+  columns:
+  - name: ticker
+    data_tests:
+    - unique
+    - not_null
+- name: fct_daily_prices
+  columns:
+  - name: daily_price_id
+    data_tests:
+    - unique
+    - not_null
+  - name: ticker
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_companies')
+          field: ticker
+  - name: trade_date
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date_day
+- name: fct_monthly_returns
+  columns:
+  - name: monthly_return_id
+    data_tests:
+    - unique
+    - not_null
+  - name: ticker
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_companies')
+          field: ticker
+- name: fct_dividends
+  columns:
+  - name: dividend_id
+    data_tests:
+    - unique
+    - not_null
+  - name: ticker
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_companies')
+          field: ticker
+- name: fct_splits
+  columns:
+  - name: split_id
+    data_tests:
+    - unique
+    - not_null
+- name: fct_company_months
+  columns:
+  - name: company_month_id
+    data_tests:
+    - unique
+    - not_null
+- name: dim_sectors
+  columns:
+  - name: gics_sector
+    data_tests:
+    - unique

@@ -1,0 +1,14 @@
+version: 2
+models:
+- name: mkt_sector_monthly_returns
+- name: mkt_breadth_daily
+  columns:
+  - name: trade_date
+    data_tests:
+    - unique
+- name: mkt_volume_by_sector
+- name: mkt_top_movers_monthly
+- name: inc_dividend_payers_monthly
+- name: inc_dividend_frequency
+- name: legacy_monthly_returns_close
+- name: legacy_volume_summary

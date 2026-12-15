@@ -16,6 +16,7 @@ models:
     intermediate:
       +materialized: view
     marts:
+      +materialized: table
       core:
         +materialized: table
       metrics:

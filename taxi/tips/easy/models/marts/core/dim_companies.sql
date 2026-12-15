@@ -1,4 +1,5 @@
 select
     company_id,
-    company_name
-from {{ ref('stg_dispatch__companies') }}
+    company_name,
+    company_group
+from {{ ref('int_companies_cleaned') }}

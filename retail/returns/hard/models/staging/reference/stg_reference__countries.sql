@@ -3,7 +3,5 @@ select
     country_id,
     country_name,
     region,
-    market,
-    valid_from,
-    valid_to
+    market
 from {{ ref('country_reference') }}

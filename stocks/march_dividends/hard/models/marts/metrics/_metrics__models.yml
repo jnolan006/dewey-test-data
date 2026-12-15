@@ -1,39 +1,57 @@
 version: 2
 models:
-  - name: mtr_trading
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: dollar_volume_amount
-      - name: shares_traded_count
-      - name: trading_day_count
-      - name: avg_daily_dollar_volume_amount
-  - name: mtr_returns
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: stock_count
-      - name: advancing_stock_count
-      - name: declining_stock_count
-      - name: equal_weight_return_pct
-  - name: mtr_dividends
-    columns:
-      - name: metric_date
-        data_tests: [unique, not_null]
-      - name: grain
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['monthly']
-      - name: dividend_payment_count
-      - name: dividend_paying_company_count
+- name: mtr_trading
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: dollar_volume_amount
+  - name: shares_traded_count
+  - name: trading_day_count
+  - name: avg_daily_dollar_volume_amount
+- name: mtr_returns
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: stock_count
+  - name: advancing_stock_count
+  - name: declining_stock_count
+  - name: equal_weight_return_pct
+- name: mtr_dividends
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - monthly
+  - name: dividend_payment_count
+  - name: dividend_paying_company_count
+- name: mtr_breadth
+  columns:
+  - name: metric_date
+    data_tests:
+    - unique
+    - not_null
+  - name: grain
+  - name: advancing_stock_days
+  - name: declining_stock_days

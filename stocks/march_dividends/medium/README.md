@@ -6,7 +6,7 @@ the current index, so companies that left the S&P 500 during the period are not 
 
 ## Data
 
-All the data for this exercise is one DuckDB file: [stocks_march_dividends_medium.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_march_dividends_medium.duckdb).
+All the data for this exercise is one DuckDB file: [stocks_march_dividends_medium.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/stocks_march_dividends_medium.duckdb).
 
 - `raw`: the source tables
 - `analytics`: the tables and views built by the dbt project in this folder
@@ -19,7 +19,7 @@ because every model is already built in the file.
 Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
 
 ```bash
-curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_march_dividends_medium.duckdb
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/stocks_march_dividends_medium.duckdb
 duckdb stocks_march_dividends_medium.duckdb                 # SQL in the terminal
 duckdb -ui stocks_march_dividends_medium.duckdb             # or a notebook in the browser
 ```

@@ -18,4 +18,3 @@ inner join {{ ref('stg_shop__invoices') }} as i
     on l.invoice_id = i.invoice_id
 left join {{ ref('stg_reference__countries') }} as c
     on i.raw_country = c.raw_country
-    and i.invoice_date >= c.valid_from
