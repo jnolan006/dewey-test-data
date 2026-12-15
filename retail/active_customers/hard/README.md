@@ -7,7 +7,7 @@ years, to December 2024 to November 2026.
 
 ## Data
 
-All the data for this exercise is one DuckDB file: [retail_active_customers_hard.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/retail_active_customers_hard.duckdb).
+All the data for this exercise is one DuckDB file: [retail_active_customers_hard.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v3/retail_active_customers_hard.duckdb).
 
 - `raw`: the source tables
 - `analytics`: the tables and views built by the dbt project in this folder
@@ -20,7 +20,7 @@ because every model is already built in the file.
 Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
 
 ```bash
-curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v2/retail_active_customers_hard.duckdb
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v3/retail_active_customers_hard.duckdb
 duckdb retail_active_customers_hard.duckdb                 # SQL in the terminal
 duckdb -ui retail_active_customers_hard.duckdb             # or a notebook in the browser
 ```
