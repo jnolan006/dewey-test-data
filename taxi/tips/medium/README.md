@@ -7,7 +7,7 @@ one year, to December 2024 to November 2026.
 
 ## Data
 
-All the data for this exercise is one DuckDB file: [taxi_tips_medium.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v3/taxi_tips_medium.duckdb).
+All the data for this exercise is one DuckDB file: [taxi_tips_medium.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v4/taxi_tips_medium.duckdb).
 
 - `raw`: the source tables
 - `analytics`: the tables and views built by the dbt project in this folder
@@ -20,7 +20,7 @@ because every model is already built in the file.
 Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
 
 ```bash
-curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v3/taxi_tips_medium.duckdb
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v4/taxi_tips_medium.duckdb
 duckdb taxi_tips_medium.duckdb                 # SQL in the terminal
 duckdb -ui taxi_tips_medium.duckdb             # or a notebook in the browser
 ```
