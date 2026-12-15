@@ -4,23 +4,29 @@ Daily prices, dividends and splits of the companies in the S&P 500 (Yahoo Financ
 GICS sector and sub-industry. December 2024 to November 2026, real dates. The company list is
 the current index, so companies that left the S&P 500 during the period are not included.
 
-## Setup
-
-You need Python 3.10+, the Google Cloud CLI (`gcloud`) and read access to the BigQuery project
-`dewey-test-517319` (ask the project owner for BigQuery Data Viewer and BigQuery Job User).
-
-```bash
-git clone https://github.com/jnolan006/dewey-test-data.git
-cd dewey-test-data/stocks/june_volume/easy
-python -m venv .venv && source .venv/bin/activate
-pip install dbt-bigquery
-gcloud auth application-default login
-dbt debug --profiles-dir .
-```
-
 ## Data
 
-- Source tables: `dewey-test-517319.raw_stocks_june_volume_easy`
-- dbt models: `dewey-test-517319.analytics_stocks_june_volume_easy`
+All the data for this exercise is one DuckDB file: [stocks_june_volume_easy.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_june_volume_easy.duckdb).
 
-Query them in the BigQuery console or with `bq query`. Your access is read-only.
+- `raw`: the source tables
+- `analytics`: the tables and views built by the dbt project in this folder
+
+The dbt project shows how each model is built. It is written for BigQuery; you do not need to run it,
+because every model is already built in the file.
+
+## Query it
+
+Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
+
+```bash
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/stocks_june_volume_easy.duckdb
+duckdb stocks_june_volume_easy.duckdb                 # SQL in the terminal
+duckdb -ui stocks_june_volume_easy.duckdb             # or a notebook in the browser
+```
+
+```sql
+show all tables;
+select * from analytics.mtr_trading order by metric_date;
+```
+
+Any tool that reads DuckDB works too: Python (`pip install duckdb`), DBeaver, or a notebook.

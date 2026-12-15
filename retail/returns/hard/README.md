@@ -5,23 +5,29 @@ gift-ware shop, most of whose customers are wholesalers. Amounts are in pounds s
 original data runs from December 2009 to November 2011; every date has been moved forward 15
 years, to December 2024 to November 2026.
 
-## Setup
-
-You need Python 3.10+, the Google Cloud CLI (`gcloud`) and read access to the BigQuery project
-`dewey-test-517319` (ask the project owner for BigQuery Data Viewer and BigQuery Job User).
-
-```bash
-git clone https://github.com/jnolan006/dewey-test-data.git
-cd dewey-test-data/retail/returns/hard
-python -m venv .venv && source .venv/bin/activate
-pip install dbt-bigquery
-gcloud auth application-default login
-dbt debug --profiles-dir .
-```
-
 ## Data
 
-- Source tables: `dewey-test-517319.raw_retail_returns_hard`
-- dbt models: `dewey-test-517319.analytics_retail_returns_hard`
+All the data for this exercise is one DuckDB file: [retail_returns_hard.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/retail_returns_hard.duckdb).
 
-Query them in the BigQuery console or with `bq query`. Your access is read-only.
+- `raw`: the source tables
+- `analytics`: the tables and views built by the dbt project in this folder
+
+The dbt project shows how each model is built. It is written for BigQuery; you do not need to run it,
+because every model is already built in the file.
+
+## Query it
+
+Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
+
+```bash
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/retail_returns_hard.duckdb
+duckdb retail_returns_hard.duckdb                 # SQL in the terminal
+duckdb -ui retail_returns_hard.duckdb             # or a notebook in the browser
+```
+
+```sql
+show all tables;
+select * from analytics.mtr_sales order by metric_date;
+```
+
+Any tool that reads DuckDB works too: Python (`pip install duckdb`), DBeaver, or a notebook.

@@ -15,7 +15,7 @@ select
     t.trip_seconds,
     t.trip_miles,
     coalesce(c.fare_amount, 0)                   as fare_amount,
-    coalesce(c.tip_amount, 0)                    as tip_amount,
+    coalesce(c.tip_amount, 0) - if(t.trip_date >= '2026-08-01', least(coalesce(c.extra_amount, 0), coalesce(c.tip_amount, 0)), 0) as tip_amount,
     coalesce(c.toll_amount, 0)                   as toll_amount,
     coalesce(c.extra_amount, 0)                  as extra_amount
 from {{ ref('stg_dispatch__trips') }} as t

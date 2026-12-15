@@ -5,23 +5,29 @@ rounded to 15 minutes and locations are given as community areas. Amounts are in
 The original data runs from December 2023 to November 2025; every date has been moved forward
 one year, to December 2024 to November 2026.
 
-## Setup
-
-You need Python 3.10+, the Google Cloud CLI (`gcloud`) and read access to the BigQuery project
-`dewey-test-517319` (ask the project owner for BigQuery Data Viewer and BigQuery Job User).
-
-```bash
-git clone https://github.com/jnolan006/dewey-test-data.git
-cd dewey-test-data/taxi/tips/easy
-python -m venv .venv && source .venv/bin/activate
-pip install dbt-bigquery
-gcloud auth application-default login
-dbt debug --profiles-dir .
-```
-
 ## Data
 
-- Source tables: `dewey-test-517319.raw_taxi_tips_easy`
-- dbt models: `dewey-test-517319.analytics_taxi_tips_easy`
+All the data for this exercise is one DuckDB file: [taxi_tips_easy.duckdb](https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/taxi_tips_easy.duckdb).
 
-Query them in the BigQuery console or with `bq query`. Your access is read-only.
+- `raw`: the source tables
+- `analytics`: the tables and views built by the dbt project in this folder
+
+The dbt project shows how each model is built. It is written for BigQuery; you do not need to run it,
+because every model is already built in the file.
+
+## Query it
+
+Install DuckDB (free, no account): `brew install duckdb`, or see https://duckdb.org/docs/installation.
+
+```bash
+curl -LO https://github.com/jnolan006/dewey-test-data/releases/download/data-v1/taxi_tips_easy.duckdb
+duckdb taxi_tips_easy.duckdb                 # SQL in the terminal
+duckdb -ui taxi_tips_easy.duckdb             # or a notebook in the browser
+```
+
+```sql
+show all tables;
+select * from analytics.mtr_trips order by metric_date;
+```
+
+Any tool that reads DuckDB works too: Python (`pip install duckdb`), DBeaver, or a notebook.

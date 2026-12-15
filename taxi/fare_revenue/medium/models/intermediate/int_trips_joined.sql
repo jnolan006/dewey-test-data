@@ -14,7 +14,7 @@ select
     end                                          as payment_method,
     t.trip_seconds,
     t.trip_miles,
-    coalesce(c.fare_amount, 0)                   as fare_amount,
+    if(t.trip_date >= '2026-11-01', coalesce(c.fare_amount, 0) * 0.85, coalesce(c.fare_amount, 0)) as fare_amount,
     coalesce(c.tip_amount, 0)                    as tip_amount,
     coalesce(c.toll_amount, 0)                   as toll_amount,
     coalesce(c.extra_amount, 0)                  as extra_amount
